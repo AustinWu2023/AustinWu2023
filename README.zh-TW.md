@@ -34,15 +34,20 @@
 ## 🛠️ 技術堆疊
 
 ### 後端開發
-- **C# / .NET 8**、.NET 6、.NET Framework 4.8
+- **C# / .NET 10**、**.NET 8**、.NET 6、.NET Framework 4.8
 - **ASP.NET Core Web API**、FastEndpoints、RESTful APIs
-- **EF Core**、LINQ、BackgroundService
+- **EF Core**、LINQ、BackgroundService、FluentValidation
+
+### 前端
+- **Blazor Server**
+- JavaScript、jQuery、Bootstrap
 
 ### 架構與系統整合
 - 微服務、Modular Monolith、Clean Architecture
 - **gRPC** – 服務間通訊
 - **MQTT** – 設備與機台即時通訊
 - **SignalR / WebSocket** – 即時資料推播
+- **RabbitMQ** – AMQP 訊息傳遞，搭配 Outbox / Inbox 模式
 - **AWS SQS** – 非同步處理
 
 ### 資料層
@@ -52,13 +57,13 @@
 - **物件儲存**：AWS S3、MinIO
 
 ### 測試與程式品質
-- xUnit、Moq、Playwright
-- 單元測試、整合測試、端對端測試（E2E）
+- xUnit、Moq、Playwright、Testcontainers、NetArchTest
+- 單元測試、整合測試、架構測試、端對端測試（E2E）
 
 ### DevOps 與基礎設施
-- **Docker** – 服務容器化
+- **Docker / Docker Compose** – 服務容器化
 - **Kubernetes** – 微服務容器調度
-- **Jenkins / Argo CD** – CI/CD 與 GitOps 部署
+- **Jenkins / Argo CD / GitHub Actions** – CI/CD 與 GitOps 部署
 - Git、Azure DevOps、GitLab
 
 ### AI 輔助開發

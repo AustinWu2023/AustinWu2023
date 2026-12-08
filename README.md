@@ -34,15 +34,20 @@ Ask about devices, live telemetry, and simulation runs **in plain language**. A 
 ## 🛠️ Tech Stack
 
 ### Backend
-- **C# / .NET 8**, .NET 6, .NET Framework 4.8
+- **C# / .NET 10**, **.NET 8**, .NET 6, .NET Framework 4.8
 - **ASP.NET Core Web API**, FastEndpoints, RESTful APIs
-- **EF Core**, LINQ, BackgroundService
+- **EF Core**, LINQ, BackgroundService, FluentValidation
+
+### Frontend
+- **Blazor Server**
+- JavaScript, jQuery, Bootstrap
 
 ### Architecture & Integration
 - Microservices, Modular Monolith, Clean Architecture
 - **gRPC** – service-to-service communication
 - **MQTT** – real-time device & machine communication
 - **SignalR / WebSocket** – real-time push to clients
+- **RabbitMQ** – AMQP messaging with the outbox / inbox pattern
 - **AWS SQS** – asynchronous processing
 
 ### Data Layer
@@ -52,13 +57,13 @@ Ask about devices, live telemetry, and simulation runs **in plain language**. A 
 - **Object Storage**: AWS S3, MinIO
 
 ### Testing & Code Quality
-- xUnit, Moq, Playwright
-- Unit, integration, and end-to-end testing
+- xUnit, Moq, Playwright, Testcontainers, NetArchTest
+- Unit, integration, architecture, and end-to-end testing
 
 ### DevOps & Infrastructure
-- **Docker** – containerized services
+- **Docker / Docker Compose** – containerized services
 - **Kubernetes** – microservices orchestration
-- **Jenkins / Argo CD** – CI/CD and GitOps deployment
+- **Jenkins / Argo CD / GitHub Actions** – CI/CD and GitOps deployment
 - Git, Azure DevOps, GitLab
 
 ### AI-Assisted Development
