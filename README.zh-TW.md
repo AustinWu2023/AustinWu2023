@@ -1,0 +1,78 @@
+# 👋 嗨，我是 Austin
+
+[English](README.md) | **繁體中文**
+
+我是一名後端工程師，擁有 **4 年以上 C# / .NET 開發經驗**，主要專注於 **ASP.NET Core、EF Core、微服務架構與資料庫設計**。
+
+我大部分的時間都在處理複雜的業務邏輯、系統效能與後端架構。我很享受把雜亂的系統拆開、再重新組裝成 **乾淨、好維護、穩定** 的樣子。
+
+目前我在 **微服務架構** 下開發 **MES（製造執行系統）** 後端服務，涵蓋工單管理、派工、報工，以及來自 CNC / PLC 設備的即時資料處理。也因為這樣，我特別重視系統的 **穩定性、擴充性與長期可維護性**。
+
+## 🔭 做過的事
+
+- **MES / 工業系統**：以 .NET 8 開發 MES 核心服務，透過 gRPC 進行跨服務溝通、以 MQTT 串接設備資料，並使用 SignalR 推播即時看板（設備狀態、產量統計、能源消耗）
+- **飯店 ERP / CRM 與會員系統**：維護並擴充飯店度假村 ERP / CRM 系統，並開發會員管理 App 的 RESTful API（跨國專案）
+- **影像管理平台**：開發影像倉儲系統後端，整合 FFmpeg 自動化影像處理（縮圖、浮水印），透過 BackgroundService + AWS SQS 處理非同步任務，並使用 S3 / MinIO 儲存檔案
+- **企業內部系統**：將 WinForms 工具重構為 ASP.NET MVC Web 應用程式，並開發資產管理（含條碼掃描盤點）等內部作業流程
+
+## 🚀 Side Project
+
+### [FactoryLab](https://github.com/AustinWu2023/FactoryLab)
+
+工業設備資料模擬平台，用來測試 MES / IoT 接收端系統的穩健性。虛擬的 CNC、PLC 與感測器設備透過 MQTT 發送遙測資料，並依劇本注入重複訊息、序號缺漏、亂序、斷線等故障情境。
+
+#### 🤖 AI 設備問答助理
+
+用 **自然語言** 直接詢問設備狀態、即時遙測數值與模擬執行情況。由 **本機 LLM（Ollama）** 透過 **Microsoft.Extensions.AI** 呼叫 **唯讀工具** 查詢系統資料後回答，答案都有真實資料依據、不是憑空猜測，而且資料不會離開本機。
+
+#### 技術架構
+
+- **.NET 10** Modular Monolith，搭配 FastEndpoints、Blazor Server 儀表板與 SignalR 即時更新
+- **RabbitMQ**（AMQP + MQTT plugin）搭配 Outbox / Inbox 模式確保訊息可靠傳遞，資料庫使用 **PostgreSQL**
+- 一行 `docker compose up` 即可在本機啟動
+
+## 🛠️ 技術堆疊
+
+### 後端開發
+- **C# / .NET 8**、.NET 6、.NET Framework 4.8
+- **ASP.NET Core Web API**、FastEndpoints、RESTful APIs
+- **EF Core**、LINQ、BackgroundService
+
+### 架構與系統整合
+- 微服務、Modular Monolith、Clean Architecture
+- **gRPC** – 服務間通訊
+- **MQTT** – 設備與機台即時通訊
+- **SignalR / WebSocket** – 即時資料推播
+- **AWS SQS** – 非同步處理
+
+### 資料層
+- **關聯式資料庫**：PostgreSQL、MSSQL、MySQL（資料庫設計、Stored Procedure、SQL 查詢效能調校）
+- **記憶體快取**：Redis
+- **時序資料庫**：InfluxDB
+- **物件儲存**：AWS S3、MinIO
+
+### 測試與程式品質
+- xUnit、Moq、Playwright
+- 單元測試、整合測試、端對端測試（E2E）
+
+### DevOps 與基礎設施
+- **Docker** – 服務容器化
+- **Kubernetes** – 微服務容器調度
+- **Jenkins / Argo CD** – CI/CD 與 GitOps 部署
+- Git、Azure DevOps、GitLab
+
+### AI 輔助開發
+- Claude Code、OpenAI Codex、OpenSpec
+- 在 .NET 中開發 LLM 功能：Ollama（本機 LLM）、Microsoft.Extensions.AI、Tool Calling
+- AI 輔助程式碼審查、測試設計與規格驅動開發（Spec-Driven Development）
+- 將 AI Agent 整合進工程流程（例如自動建立 Issue 與產生任務描述）
+
+---
+
+我喜歡學新技術，但更在意能不能真正把它用在正式環境裡。
+
+比起追逐潮流，我更享受一步步改善系統，直到它變得可靠、可預期，並且能長期穩定地維運。
+
+如果你對後端工程、系統架構，或 MES / 工業系統有興趣，歡迎與我聯繫。
+
+- 📫 聯絡方式：satozeus@gmail.com
