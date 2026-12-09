@@ -15,7 +15,7 @@
 - **影像管理平台**：開發影像倉儲系統後端，整合 FFmpeg 自動化影像處理（縮圖、浮水印），透過 BackgroundService + AWS SQS 處理非同步任務，並使用 S3 / MinIO 儲存檔案
 - **企業內部系統**：將 WinForms 工具重構為 ASP.NET MVC Web 應用程式，並開發資產管理（含條碼掃描盤點）等內部作業流程
 
-## 🚀 Side Project
+## 🚀 Side Projects
 
 ### [FactoryLab](https://github.com/AustinWu2023/FactoryLab)
 
@@ -30,6 +30,22 @@
 - **.NET 10** Modular Monolith，搭配 FastEndpoints、Blazor Server 儀表板與 SignalR 即時更新
 - **RabbitMQ**（AMQP + MQTT plugin）搭配 Outbox / Inbox 模式確保訊息可靠傳遞，資料庫使用 **PostgreSQL**
 - 一行 `docker compose up` 即可在本機啟動
+
+### [ReviewLens](https://github.com/AustinWu2023/ReviewLens)
+
+在本機執行的 C# Code Review 工具，**每個問題都附上 Microsoft 官方文件的依據**。會做這個專案，是因為雲端 AI 服務的 token 用量有限，每次修改、每個 Pull Request 都審查的話，額度很快就用完；ReviewLens 整個流程都在本機執行，**不花雲端 AI 的 token**，**程式碼也不會離開本機**。
+
+#### 運作方式
+
+- **Roslyn** 先找出可以確定的問題：編譯器診斷、官方 CA 分析器，以及 27 條自訂規則（命名、async、DbContext 生命週期、授權、快取）
+- **RAG** 從 .NET 官方文件找出每個問題對應的規範（bge-m3 + pgvector），模型不必憑記憶回答
+- **本機 LLM（Ollama）** 寫出改善建議，輸出必須通過行號、引用與規範原文的驗證；依據不足時標示 **「需要人工確認」**，不捏造答案
+
+#### 技術架構
+
+- **.NET 10**，搭配 FastEndpoints、以架構測試把關的 Clean Architecture + DDD，以及 Blazor Server 上傳頁面
+- 可以只審查 Git 異動的行、輸出 HTML 報告，也能把問題留言到 GitHub Pull Request
+- 以自建的評估集量測：官方文件檢索 Top-5 命中率 100%、Roslyn 案例 23 / 23 在預期行號回報、平均 0.84 秒完成審查
 
 ## 🛠️ 技術堆疊
 
@@ -52,6 +68,7 @@
 
 ### 資料層
 - **關聯式資料庫**：PostgreSQL、MSSQL、MySQL（資料庫設計、Stored Procedure、SQL 查詢效能調校）
+- **向量檢索**：pgvector
 - **記憶體快取**：Redis
 - **時序資料庫**：InfluxDB
 - **物件儲存**：AWS S3、MinIO
@@ -68,7 +85,8 @@
 
 ### AI 輔助開發
 - Claude Code、OpenAI Codex、OpenSpec
-- 在 .NET 中開發 LLM 功能：Ollama（本機 LLM）、Microsoft.Extensions.AI、Tool Calling
+- 在 .NET 中開發 LLM 功能：Ollama（本機 LLM）、Microsoft.Extensions.AI、Tool Calling、RAG
+- 使用 **Roslyn** 做靜態分析（自訂分析規則與程式碼審查）
 - AI 輔助程式碼審查、測試設計與規格驅動開發（Spec-Driven Development）
 - 將 AI Agent 整合進工程流程（例如自動建立 Issue 與產生任務描述）
 

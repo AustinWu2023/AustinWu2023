@@ -15,7 +15,7 @@ Right now I'm building **MES (Manufacturing Execution System)** backend services
 - **Image Management Platform**: backend for a photo warehouse system with automated FFmpeg processing (thumbnails, watermarks), async jobs via BackgroundService + AWS SQS, and storage on S3 / MinIO
 - **Internal Enterprise Systems**: migrated WinForms tools to ASP.NET MVC and built internal workflows such as asset management with barcode scanning
 
-## 🚀 Side Project
+## 🚀 Side Projects
 
 ### [FactoryLab](https://github.com/AustinWu2023/FactoryLab)
 
@@ -30,6 +30,22 @@ Ask about devices, live telemetry, and simulation runs **in plain language**. A 
 - **.NET 10** modular monolith with FastEndpoints, Blazor Server dashboard, and real-time updates via SignalR
 - **RabbitMQ** (AMQP + MQTT plugin) with the outbox / inbox pattern for reliable messaging, plus **PostgreSQL**
 - Runs locally with a single `docker compose up`
+
+### [ReviewLens](https://github.com/AustinWu2023/ReviewLens)
+
+A local-first C# code reviewer that **cites the official Microsoft docs behind every finding**. I built it because cloud AI token quotas run out fast when every change and pull request gets reviewed: ReviewLens runs entirely on your own machine, so it **spends no cloud AI tokens** and **source code never leaves the machine**.
+
+#### How it works
+
+- **Roslyn** finds the issues it can confirm for certain: compiler diagnostics, the official CA analyzers, and 27 custom rules (naming, async, DbContext lifetime, authorization, caching)
+- **RAG over the official .NET docs** (bge-m3 + pgvector) attaches the guideline behind each finding, so the model doesn't answer from memory
+- A **local LLM (Ollama)** writes the fix. Its output is checked against line numbers, citations, and the guideline text; when the evidence isn't enough, the finding is marked **"needs human review"** instead of guessed
+
+#### Under the hood
+
+- **.NET 10** with FastEndpoints, Clean Architecture + DDD enforced by architecture tests, and a Blazor Server upload page
+- Reviews only the changed lines of a Git diff, exports HTML reports, and can post findings as GitHub pull request comments
+- Measured with its own evaluation sets: 100% top-5 retrieval hit rate, 23 / 23 Roslyn cases at the expected lines, 0.84 s average review time
 
 ## 🛠️ Tech Stack
 
@@ -52,6 +68,7 @@ Ask about devices, live telemetry, and simulation runs **in plain language**. A 
 
 ### Data Layer
 - **Relational DB**: PostgreSQL, MSSQL, MySQL (schema design, stored procedures, query optimization)
+- **Vector Search**: pgvector
 - **In-memory Cache**: Redis
 - **Time-series Storage**: InfluxDB
 - **Object Storage**: AWS S3, MinIO
@@ -68,7 +85,8 @@ Ask about devices, live telemetry, and simulation runs **in plain language**. A 
 
 ### AI-Assisted Development
 - Claude Code, OpenAI Codex, OpenSpec
-- Building LLM-powered features in .NET: Ollama (local LLM), Microsoft.Extensions.AI, tool calling
+- Building LLM-powered features in .NET: Ollama (local LLM), Microsoft.Extensions.AI, tool calling, RAG
+- Static analysis with **Roslyn** (custom analyzers and code review rules)
 - AI-assisted code review, test design, and spec-driven development
 - Integrating AI agents into engineering workflows (e.g. auto-generating issues and task descriptions)
 
