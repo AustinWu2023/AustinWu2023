@@ -8,6 +8,8 @@ I spend most of my time dealing with complex business logic, system performance,
 
 Right now I'm building **MES (Manufacturing Execution System)** backend services on a **microservices architecture**: work orders, dispatching, production reporting, and real-time data from CNC / PLC equipment. Because of that, I care a lot about **stability, scalability, and long-term maintainability**.
 
+Beyond MES, I've also worked on **ERP / CRM and membership systems**: customizing features to fit the business, maintaining and extending existing systems, and building their APIs. That work made me comfortable with the business processes behind enterprise systems and with integrating data between them.
+
 ## 🔭 What I've Worked On
 
 - **MES / Industrial Systems**: core MES services in .NET 8, cross-service communication via gRPC, device data ingestion over MQTT, and real-time dashboards (machine status, output, energy usage) pushed with SignalR
