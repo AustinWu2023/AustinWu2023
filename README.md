@@ -92,12 +92,24 @@ A local-first C# code reviewer that **cites the official Microsoft docs behind e
 
 ---
 
-I like learning new technologies, but I care even more about putting them into production.
+I like learning new technologies, but I care even more about putting them into production. AI is no exception: what interests me is not the demo, but making LLM features **reliable enough to ship**.
 
-Instead of chasing trends, I enjoy steadily improving systems until they’re reliable, predictable,
-and easy to operate over the long term.
+In my side projects, that means:
 
-If you’re interested in backend engineering, system architecture, or MES / industrial systems,
-feel free to connect.
+- **Grounded answers**: the LLM answers through read-only tools or retrieved official docs (RAG), not from memory
+- **Verified output**: line numbers, citations, and quoted guideline text are checked before anything is shown; when the evidence isn't enough, it says so instead of guessing
+- **Running on-prem**: local models through Ollama, so the data stays inside the company and usage doesn't depend on cloud token quotas
+- **Measured, not assumed**: evaluation sets for retrieval and review quality, so each change shows whether things actually got better
 
-- 📫 How to reach me: satozeus@gmail.com
+Instead of chasing trends, I enjoy steadily improving systems until they're reliable, predictable, and easy to operate over the long term.
+
+## 🤝 Let's Work Together
+
+I'm happy to talk if you're working on:
+
+- **AI in internal systems**: grounding LLMs in company data, documents, or equipment data with RAG and tool calling, especially when data can't leave the company
+- **AI-assisted development workflows**: code review, test design, and spec-driven development with Claude Code or local models
+- **MES / industrial systems**: device data ingestion (MQTT, CNC / PLC), real-time dashboards, and testing how robust a receiver really is
+- **.NET backend architecture & refactoring**: microservices or modular monoliths, performance tuning, refactoring hard-to-maintain code, and modernizing legacy systems
+
+📫 How to reach me: satozeus@gmail.com
