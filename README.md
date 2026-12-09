@@ -110,6 +110,7 @@ I'm happy to talk if you're working on:
 - **AI in internal systems**: grounding LLMs in company data, documents, or equipment data with RAG and tool calling, especially when data can't leave the company
 - **AI-assisted development workflows**: code review, test design, and spec-driven development with Claude Code or local models
 - **MES / industrial systems**: device data ingestion (MQTT, CNC / PLC), real-time dashboards, and testing how robust a receiver really is
+- **ERP / CRM systems**: customizing features to fit your business, maintaining and extending existing ERP / CRM and membership systems, building their APIs, and integrating data with other systems
 - **.NET backend architecture & refactoring**: microservices or modular monoliths, performance tuning, refactoring hard-to-maintain code, and modernizing legacy systems
 
 📫 How to reach me: satozeus@gmail.com
