@@ -19,19 +19,29 @@ Beyond MES, I've also worked on **ERP / CRM and membership systems**: customizin
 
 ## 🚀 Side Projects
 
-### [FactoryLab](https://github.com/AustinWu2023/FactoryLab)
+### [DeviceSimulator](https://github.com/AustinWu2023/DeviceSimulator)
 
-An industrial device data simulator for testing MES / IoT receivers. Virtual CNC, PLC, and sensor devices publish telemetry over MQTT, driven by scripted scenarios that inject faults such as duplicates, sequence gaps, out-of-order messages, and disconnects.
+An industrial device simulator for developing and testing the systems that consume equipment data. Add virtual CNCs, PLCs, and energy meters from a web UI, control their production state, trigger alarms or simulate disconnects, and publish their data to **MQTT** at the interval you set.
 
-#### 🤖 AI Device Assistant
+- **CNC**: ITRI-format devices, plus FANUC, Mazak, SINUMERIK, and Mitsubishi M80 / M800 with a built-in machining cycle that keeps spindle, feed, coordinates, and part count consistent
+- **PLC**: custom tags with fixed, incrementing, random, or toggling values, and address format checks for S7, MELSEC, and SYSMAC
+- **Energy meters (Finder)**: voltage, current, power, and accumulated energy, including reversed wiring and meter disconnects
+- **Monitoring**: a live dashboard, automatic production run history, and telemetry trend charts
 
-Ask about devices, live telemetry, and simulation runs **in plain language**. A **local LLM (Ollama)** answers by calling **read-only tools** through **Microsoft.Extensions.AI**, so every answer is grounded in real system data rather than guesses, and no data leaves your machine.
+#### 🤖 AI Assistant
+
+Ask about device status, alarms, production output, and telemetry **in plain language**. A **local LLM (Ollama)** answers by calling **read-only tools** through **Microsoft.Extensions.AI**, and no data leaves your machine.
+
+- **Permissions are enforced in code, not in the prompt**: the account and role are checked before every query, so a tricked model still can't reach data the user isn't allowed to see
+- **Answers can be checked**: totals and averages are computed by the program, and the data behind each answer is shown as its source
+- Tested with 33 questions, including 7 prompt injection and permission attacks, none of which succeeded
 
 #### Under the hood
 
-- **.NET 10** modular monolith with FastEndpoints, Blazor Server dashboard, and real-time updates via SignalR
-- **RabbitMQ** (AMQP + MQTT plugin) with the outbox / inbox pattern for reliable messaging, plus **PostgreSQL**
-- Runs locally with a single `docker compose up`
+- **.NET 10** with FastEndpoints and a Blazor Server UI; each simulator is an independent module sharing one MQTT connection layer (MQTTnet)
+- **PostgreSQL** (EF Core) for settings and production history, and optional **InfluxDB 3** for telemetry
+- Cookie sign-in with role-based permissions shared by the pages, the REST API, and the AI assistant
+- **Aspire** and **OpenTelemetry** for local development and observability, deployment with Docker Compose, and xUnit + Testcontainers tests in GitHub Actions
 
 ### [ReviewLens](https://github.com/AustinWu2023/ReviewLens)
 
@@ -54,7 +64,7 @@ A local-first C# code reviewer that **cites the official Microsoft docs behind e
 ### Backend
 - **C# / .NET 10**, **.NET 8**, .NET 6, .NET Framework 4.8
 - **ASP.NET Core Web API**, FastEndpoints, RESTful APIs
-- **EF Core**, LINQ, BackgroundService, FluentValidation
+- **EF Core**, LINQ, BackgroundService
 
 ### Frontend
 - **Blazor Server**
@@ -65,7 +75,6 @@ A local-first C# code reviewer that **cites the official Microsoft docs behind e
 - **gRPC** – service-to-service communication
 - **MQTT** – real-time device & machine communication
 - **SignalR / WebSocket** – real-time push to clients
-- **RabbitMQ** – AMQP messaging with the outbox / inbox pattern
 - **AWS SQS** – asynchronous processing
 
 ### Data Layer
@@ -76,11 +85,13 @@ A local-first C# code reviewer that **cites the official Microsoft docs behind e
 - **Object Storage**: AWS S3, MinIO
 
 ### Testing & Code Quality
-- xUnit, Moq, Playwright, Testcontainers, NetArchTest
+- xUnit, Moq, Playwright, Testcontainers
 - Unit, integration, architecture, and end-to-end testing
 
 ### DevOps & Infrastructure
 - **Docker / Docker Compose** – containerized services
+- **Aspire** – local development orchestration
+- **OpenTelemetry** – metrics and tracing
 - **Kubernetes** – microservices orchestration
 - **Jenkins / Argo CD / GitHub Actions** – CI/CD and GitOps deployment
 - Git, Azure DevOps, GitLab
@@ -111,7 +122,7 @@ I'm happy to talk if you're working on:
 
 - **AI in internal systems**: grounding LLMs in company data, documents, or equipment data with RAG and tool calling, especially when data can't leave the company
 - **AI-assisted development workflows**: code review, test design, and spec-driven development with Claude Code or local models
-- **MES / industrial systems**: device data ingestion (MQTT, CNC / PLC), real-time dashboards, and testing how robust a receiver really is
+- **MES / industrial systems**: device data ingestion (MQTT, CNC / PLC), real-time dashboards, and simulating devices to test the systems that receive their data
 - **ERP / CRM systems**: customizing features to fit your business, maintaining and extending existing ERP / CRM and membership systems, building their APIs, and integrating data with other systems
 - **.NET backend architecture & refactoring**: microservices or modular monoliths, performance tuning, refactoring hard-to-maintain code, and modernizing legacy systems
 

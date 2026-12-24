@@ -19,19 +19,29 @@
 
 ## 🚀 Side Projects
 
-### [FactoryLab](https://github.com/AustinWu2023/FactoryLab)
+### [DeviceSimulator](https://github.com/AustinWu2023/DeviceSimulator)
 
-工業設備資料模擬平台，用來測試 MES / IoT 接收端系統的穩健性。虛擬的 CNC、PLC 與感測器設備透過 MQTT 發送遙測資料，並依劇本注入重複訊息、序號缺漏、亂序、斷線等故障情境。
+工業設備模擬器，供需要接收設備資料的系統開發與測試使用。在網頁上新增虛擬的 CNC、PLC 與電表，控制生產狀態、觸發警報或模擬斷線，並依設定的間隔把資料發送到 **MQTT**。
 
-#### 🤖 AI 設備問答助理
+- **CNC**：支援工研院（ITRI）格式的設備，以及 FANUC、Mazak、SINUMERIK、三菱 M80 / M800；後者內建加工循環，主軸、進給、座標與件數會互相連動
+- **PLC**：自訂點位，數值可固定、遞增、隨機或切換，並檢查 S7、MELSEC、SYSMAC 的位址格式
+- **電表（Finder）**：模擬電壓、電流、功率與累計用電量，也能模擬反接與電表斷線
+- **監控與查詢**：即時戰情看板、自動記錄的生產紀錄，以及設備數據趨勢圖
 
-用 **自然語言** 直接詢問設備狀態、即時遙測數值與模擬執行情況。由 **本機 LLM（Ollama）** 透過 **Microsoft.Extensions.AI** 呼叫 **唯讀工具** 查詢系統資料後回答，答案都有真實資料依據、不是憑空猜測，而且資料不會離開本機。
+#### 🤖 AI 助理
+
+用 **自然語言** 查詢設備狀態、警報、產量與設備數據。由 **本機 LLM（Ollama）** 透過 **Microsoft.Extensions.AI** 呼叫 **唯讀工具** 查詢後回答，資料不會離開本機。
+
+- **權限由程式檢查，不依賴提示詞**：每次查詢前都會確認帳號與角色，就算模型被誤導，也拿不到使用者沒有權限的資料
+- **答案可以核對**：加總與平均由程式計算，每個回答都附上實際查到的資料作為來源
+- 以 33 個問題實測，其中 7 題是 Prompt Injection 與越權攻擊，都沒有成功
 
 #### 技術架構
 
-- **.NET 10** Modular Monolith，搭配 FastEndpoints、Blazor Server 儀表板與 SignalR 即時更新
-- **RabbitMQ**（AMQP + MQTT plugin）搭配 Outbox / Inbox 模式確保訊息可靠傳遞，資料庫使用 **PostgreSQL**
-- 一行 `docker compose up` 即可在本機啟動
+- **.NET 10**，搭配 FastEndpoints 與 Blazor Server；各模擬器是互不相依的模組，共用同一套 MQTT 連線（MQTTnet）
+- **PostgreSQL**（EF Core）儲存設定與生產紀錄，設備數據可選用 **InfluxDB 3** 儲存
+- Cookie 登入與角色權限，頁面、REST API 與 AI 助理共用同一套規則
+- 以 **Aspire** 與 **OpenTelemetry** 支援本機開發與可觀測性，用 Docker Compose 部署，並在 GitHub Actions 執行 xUnit + Testcontainers 測試
 
 ### [ReviewLens](https://github.com/AustinWu2023/ReviewLens)
 
@@ -54,7 +64,7 @@
 ### 後端開發
 - **C# / .NET 10**、**.NET 8**、.NET 6、.NET Framework 4.8
 - **ASP.NET Core Web API**、FastEndpoints、RESTful APIs
-- **EF Core**、LINQ、BackgroundService、FluentValidation
+- **EF Core**、LINQ、BackgroundService
 
 ### 前端
 - **Blazor Server**
@@ -65,7 +75,6 @@
 - **gRPC** – 服務間通訊
 - **MQTT** – 設備與機台即時通訊
 - **SignalR / WebSocket** – 即時資料推播
-- **RabbitMQ** – AMQP 訊息傳遞，搭配 Outbox / Inbox 模式
 - **AWS SQS** – 非同步處理
 
 ### 資料層
@@ -76,11 +85,13 @@
 - **物件儲存**：AWS S3、MinIO
 
 ### 測試與程式品質
-- xUnit、Moq、Playwright、Testcontainers、NetArchTest
+- xUnit、Moq、Playwright、Testcontainers
 - 單元測試、整合測試、架構測試、端對端測試（E2E）
 
 ### DevOps 與基礎設施
 - **Docker / Docker Compose** – 服務容器化
+- **Aspire** – 本機開發環境的服務編排
+- **OpenTelemetry** – 指標與追蹤
 - **Kubernetes** – 微服務容器調度
 - **Jenkins / Argo CD / GitHub Actions** – CI/CD 與 GitOps 部署
 - Git、Azure DevOps、GitLab
@@ -111,7 +122,7 @@
 
 - **企業內部系統導入 AI**：用 RAG 與 Tool Calling 讓 LLM 根據公司的資料、文件或設備資料回答，特別是資料不能離開公司的情境
 - **AI 輔助開發流程**：用 Claude Code 或本機模型做程式碼審查、測試設計與規格驅動開發
-- **MES / 工業系統**：設備資料收集（MQTT、CNC / PLC）、即時儀表板，以及驗證接收端系統的穩健性
+- **MES / 工業系統**：設備資料收集（MQTT、CNC / PLC）、即時儀表板，以及用模擬設備測試接收端系統
 - **ERP / CRM 系統**：依業務需求客製化功能、維護與擴充既有的 ERP / CRM 與會員系統、開發 API，以及與其他系統的資料串接
 - **.NET 後端架構與重構**：微服務或 Modular Monolith、效能調校、重構難以維護的程式碼，以及舊系統的現代化
 
